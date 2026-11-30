@@ -2,6 +2,16 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.1 (2026-11-30)
+
+### New
+
+- New world setting "Grenade explosions break blocks" (edit world, then the add-on's settings), off by default. On, the blast is weaker and smaller than TNT: it breaks dirt, sand, glass and wood near where it lands, hardly scratches stone and breaks nothing underwater. Damage stays the same; creatures are pushed back within about 4 blocks instead of 6.
+
+### Changed
+
+- With Vibrant Visuals on, the grenade now has a painted-metal look: a matte olive body with a shiny steel pin and lever. Without Vibrant Visuals nothing changes.
+
 ## 0.9.0 (2026-11-22)
 
 ### Initial release

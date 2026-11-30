@@ -1,6 +1,6 @@
 # Grenade for Minecraft Bedrock
 
-A throwable grenade that damages creatures but leaves your blocks alone. If you want a bit of destruction, a world setting lets the blast break blocks too. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land.
+A throwable grenade that hurts creatures and leaves your blocks alone, unless a world setting lets it break them. One throw hits every creature within about 6 blocks, you and your friends included.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
 

@@ -1,6 +1,6 @@
 # Grenade for Minecraft Bedrock
 
-A throwable grenade that damages creatures but leaves your blocks alone. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land.
+A throwable grenade that damages creatures but leaves your blocks alone. If you want a bit of destruction, a world setting lets the blast break blocks too. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
 
@@ -9,7 +9,8 @@ A throwable grenade that damages creatures but leaves your blocks alone. It flie
 ## Features
 
 - **Throw:** right-click to throw. The grenade explodes a moment after it lands, with a green puff, and works underwater too.
-- **Blast:** hurts creatures within about 6 blocks, less with distance and behind cover. It does not break blocks, start fires or destroy items on the ground.
+- **Blast:** hurts creatures within about 6 blocks, less with distance and behind cover. It does not start fires or destroy items on the ground.
+- **Block damage setting:** off by default. Turn on "Grenade explosions break blocks" (edit world, then the add-on's settings) and the blast also breaks blocks near where it lands, weaker and smaller than TNT: soft blocks such as dirt, sand, glass and wood break, stone hardly at all, and nothing underwater. Creatures are then pushed back only within about 4 blocks.
 - **Friendly fire:** the blast hurts you, other players, pets and villagers as well, up to more than a full health bar at the centre. Throw it well away from yourself and your friends.
 - **Your kills:** a grenade kill counts as yours, so you get the XP and the drops that only a player kill gives.
 - **Dispensers:** dispensers fire grenades too. Their kills give no player-kill rewards.

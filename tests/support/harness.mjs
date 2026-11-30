@@ -18,7 +18,8 @@ function blockHit(location, spec) {
     getBlockHit: () => ({ face, block: { location: cell } }) };
 }
 
-export function harness() {
+// `packSettings` is what world.getPackSettings() returns (the owner's world settings).
+export function harness(packSettings = {}) {
   let tick = 0;
   const queue = [];
   const handlers = {};
@@ -26,7 +27,8 @@ export function harness() {
   const signal = (name) => ({ subscribe: (callback) => { handlers[name] = callback; } });
   const schedule = (callback, delay = 1) => queue.push({ at: tick + delay, callback });
   const world = {
-afterEvents: {
+    getPackSettings: () => packSettings,
+    afterEvents: {
     worldLoad: signal("load"), projectileHitBlock: signal("block"), projectileHitEntity: signal("entity"),
   } };
   runInNewContext(source, { world, system: { run: schedule, runTimeout: schedule,
@@ -40,6 +42,9 @@ afterEvents: {
     // Tests fill `nearby` (what the engine's query returns) and may set `blocked(center, direction, maxDistance)`.
     nearby: [],
     blocked: () => false,
+    // The block at the blast centre (getBlock); tests may replace it, e.g. with water.
+    centre: { typeId: "minecraft:air", isLiquid: false, isWaterlogged: false },
+    getBlock() { return this.centre; },
     getEntities(query) {
       record("query", query.location);
       calls[calls.length - 1].query = query;

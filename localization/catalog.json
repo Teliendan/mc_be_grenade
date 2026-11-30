@@ -123,6 +123,60 @@
               "status": "ai-draft"
             }
           }
+        },
+        "grenade.settings.block_damage": {
+          "source": "Grenade explosions break blocks",
+          "context": {
+            "meaning": "Label of a world setting for the Grenade item. On: a grenade's explosion also breaks nearby blocks (weaker and smaller than TNT; nothing in water). Off (default): grenades hurt and push mobs but leave every block intact.",
+            "location": "grenade_bp: pack settings screen (edit world, the add-on's settings)",
+            "trigger": "Opening the add-on's settings",
+            "tone": "Clear concise UI, like a vanilla game rule toggle (e.g. TNT Explodes)",
+            "grammar": "Toggle label, a statement of what happens when on. Plural: explosions of grenades in general.",
+            "constraints": "Use the glossary term for grenade and the official Minecraft word for blocks. Keep it short enough for a toggle label. No player gender assumptions."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Výbuchy granátů ničí bloky",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Las explosiones de granadas rompen bloques",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Las explosiones de granadas rompen bloques",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "As explosões de granadas destroem blocos",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Explosões de granadas destroem blocos",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Granatenexplosionen zerstören Blöcke",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Les explosions de grenades détruisent les blocs",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wybuchy granatów niszczą bloki",
+              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

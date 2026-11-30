@@ -4,6 +4,23 @@ const PROJECTILE_ID = "gm:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
 // particles and knockback; damageAround() deals the damage.
 const DETONATE_EVENT = "gm:detonate";
+// World setting (owner, 2026-11-30), off by default. On: the native blast is power 2 and breaks
+// blocks (weaker and shorter than TNT's 4), still harmless; knockback then reaches 4 blocks
+// instead of 6 (owner chose one explosion over a second block-only blast). In water it breaks
+// nothing, like TNT, so the harmless underwater-proof blast stays there.
+const BLOCK_DAMAGE_SETTING = "gm:block_damage";
+const BLOCK_DETONATE_EVENT = "gm:detonate_blocks";
+
+function detonateEvent(dimension, location) {
+  try {
+    if (world.getPackSettings()[BLOCK_DAMAGE_SETTING] !== true) return DETONATE_EVENT;
+    const block = dimension.getBlock(location);
+    if (!block || block.isLiquid || block.isWaterlogged) return DETONATE_EVENT;
+    return BLOCK_DETONATE_EVENT;
+  } catch {
+    return DETONATE_EVENT; // setting unreadable or chunk unloaded: the default, harmless blast
+  }
+}
 // Vanilla explosion damage reaches twice the explosion power (3, the entity's
 // minecraft:explode) and falls off linearly.
 const DAMAGE_RANGE = 6;
@@ -179,7 +196,7 @@ function onHit(event) {
       // the last damage step so the grenade stays valid as the fallback attacker.
       const finish = () => {
         try {
-          if (projectile.isValid) projectile.triggerEvent(DETONATE_EVENT);
+          if (projectile.isValid) projectile.triggerEvent(detonateEvent(dimension, location));
         } catch {
           /* chunk unloaded */
         }

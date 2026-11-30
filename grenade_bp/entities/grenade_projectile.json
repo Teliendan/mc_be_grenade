@@ -17,11 +17,24 @@
                     "fuse_lit": true,
                     "fuse_length": 0
                 }
+            },
+            "gm:exploding_blocks": {
+                "minecraft:explode": {
+                    "power": 2,
+                    "damage_scaling": 0,
+                    "breaks_blocks": true,
+                    "causes_fire": false,
+                    "fuse_lit": true,
+                    "fuse_length": 0
+                }
             }
         },
         "events": {
             "gm:detonate": {
                 "add": { "component_groups": [ "gm:exploding" ] }
+            },
+            "gm:detonate_blocks": {
+                "add": { "component_groups": [ "gm:exploding_blocks" ] }
             }
         },
         "components": {

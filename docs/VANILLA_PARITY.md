@@ -6,8 +6,9 @@ Target Bedrock 1.26.52 / Script API 2.8.0. History: git (inspection of 2026-10-2
 - Native `throwable` + `projectile` item (so dispensers work), stack 16, custom 0.5 s cooldown.
 - Flight: a slow, readable lob instead of snowball parity (owner, 2026-10-26): `FLIGHT.md`.
 - Blast: scripted vanilla-falloff damage naming the thrower, plus a harmless native explosion
-  for sound, particles and knockback (owner, 2026-10-26): `BLAST.md`. No block breaking or
-  fire; works underwater. Dispenser grenades name the grenade, never an invented player.
+  for sound, particles and knockback (owner, 2026-10-26): `BLAST.md`. No fire; works underwater.
+  No block breaking by default; the world setting "Grenade explosions break blocks" (owner, 2026-11-30)
+  makes the native blast power 2 and block-breaking, TNT rules otherwise: `BLAST.md`, "Block damage setting". Dispenser grenades name the grenade, never an invented player.
 - Owner decision: items and XP orbs on the ground survive the blast (vanilla blasts destroy items).
 - Not copied: snowball blaze damage, snow crafting, wind-charge door toggling, TNT priming.
 
@@ -24,6 +25,8 @@ Target Bedrock 1.26.52 / Script API 2.8.0. History: git (inspection of 2026-10-2
 3. A dispenser fires and detonates grenades; dispenser kills give no player-kill rewards.
 4. Throw, then die or leave before the blast: it still explodes.
 5. Breaks no blocks, starts no fire, leaves items on the ground; works underwater.
+8. Setting "Grenade explosions break blocks" on: breaks dirt, glass and planks near the impact, at most the
+   stone touching it; none underwater; damage unchanged; items on the ground survive; broken blocks drop.
 6. Survival: one grenade consumed per throw, 0.5 s cooldown; Creative consumes none.
 7. Recipe: four copper nuggets + gunpowder gives one grenade.
 

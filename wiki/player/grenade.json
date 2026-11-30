@@ -2,16 +2,16 @@
   {
     "featureId": "gm:grenade",
     "details": {
-      "summary": "A throwable explosive: it hurts every creature near the blast, you and your friends included, but never breaks blocks."
+      "summary": "A throwable explosive: it hurts every creature near the blast, you and your friends included, and leaves blocks alone unless a world setting lets it break them."
     },
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "477e8248a1b6370263beaddc621a144473a570b41ff22c4ecc4ea1ae08004876"
+        "sha256": "6b25bf4655482446ed206eb7f94401b5a0b367a66276be6519141279834834a3"
       },
       {
         "path": "grenade_bp/entities/grenade_projectile.json",
-        "sha256": "f44a3462107be0c0b0b8668bcd05ee74ba27fd17964b6e4bff0a948073db8029"
+        "sha256": "60a96f8ca730cf214ad42843113bda4ff1c62460c390e08530eeb962e315a776"
       },
       {
         "path": "grenade_bp/items/grenade.json",
@@ -19,7 +19,7 @@
       },
       {
         "path": "grenade_bp/scripts/main.js",
-        "sha256": "5d633e60a86a55269279c95a62b76334c9ac8ec2ab6c28cde6f3df4094f553b0"
+        "sha256": "93ad1f1dedf58f32ad2954980c23d3a8039893b5ac0453f85539323d68e8a2c2"
       }
     ]
   }

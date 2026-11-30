@@ -35,7 +35,31 @@ consumer pack is not enough.
    Worst single call on 200 mobs: 600 raycasts / 200 damage calls before, 48 / 16 after (counting mock).
    Owner accepted it without a game check on 2026-11-21 (Bedrock 1.26.63).
 
-Tests: `tests/impact_timing.mjs`, `tests/blast_damage.mjs`, `tests/blast_budget.mjs`.
+## Block damage setting
+
+Owner decisions 2026-11-30 (Bedrock 1.26.65 tested-game pin, not yet checked in game).
+
+- World pack setting `gm:block_damage` (toggle "Grenade explosions break blocks", default off). The BP
+  manifest moved to format 3 for it (`bedrock-modding` reference 24). Read through `world.getPackSettings()`
+  at each detonation; anything but `true` keeps the default.
+- Off: unchanged, `gm:detonate` (power 3, no blocks).
+- On: `gm:detonate_blocks` adds `gm:exploding_blocks`: power 2, `breaks_blocks`, `damage_scaling` 0, no fire;
+  `allow_underwater` and `destroy_affected_by_griefing` left at their defaults (false), as vanilla TNT.
+  The scripted damage is unchanged (still 6 blocks).
+- Power 2 (owner accepted the estimate): weaker and shorter than TNT (4) and creeper (3), stronger than a
+  ghast fireball (1). Estimated from the vanilla ray rule, not measured: dirt/sand craters about 3 wide and
+  1-2 deep, one layer of planks near the impact, at most the 1-3 stone blocks touching it, nothing from
+  obsidian. Power 1.5 (no stone at all, barely a dent) and power 3 capped by `max_resistance` (creeper-size
+  craters) were rejected.
+- One explosion, not a second block-only blast (owner: keep it simple): native knockback then reaches
+  4 blocks instead of 6 while damage still reaches 6.
+- Water (owner: match TNT): if the blast centre's block is liquid or waterlogged, the script triggers the
+  harmless underwater-proof `gm:detonate` instead, so underwater fights behave exactly as with the setting off.
+- Mob griefing ignored, like TNT (`destroy_affected_by_griefing` false).
+- Open, for the owner's game check: whether broken blocks all drop (TNT-like) or decay (mob-explosion-like),
+  that items on the ground still survive, and that the setting appears and the pack stays in the list.
+
+Tests: `tests/block_damage.mjs`, `tests/impact_timing.mjs`, `tests/blast_damage.mjs`, `tests/blast_budget.mjs`.
 
 ## What worked and what did not (do not repeat)
 

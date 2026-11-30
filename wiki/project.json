@@ -25,5 +25,12 @@
       "unit": "blocks",
       "featureId": "gm:grenade"
     }
+  ],
+  "settingBindings": [
+    {
+      "name": "gm:block_damage",
+      "featureId": "gm:grenade",
+      "behaviorId": "gm:grenade/setting"
+    }
   ]
 }
